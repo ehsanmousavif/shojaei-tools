@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "frontend-clean-architecture": {
+      "commit": "d778dde2a1e8d134a219b20f2155cd7c02c8310a",
+      "computedHash": "da5f1c9104f13d1789bbabc7d57a4f9b7247df9cf59f0621adf904ba31599c7e",
+      "skillPath": "skills/frontend-clean-architecture/SKILL.md",
+      "source": "ehsanmousavif/frontend-engineering-standards",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
