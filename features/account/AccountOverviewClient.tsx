@@ -46,9 +46,9 @@ export function AccountOverviewClient() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Link
           href="/account/orders"
-          className="flex items-center gap-4 rounded-xl bg-surface p-5 transition-colors hover:bg-surface-strong"
+          className="flex items-center gap-4 rounded-2xl bg-surface p-4 transition-colors hover:bg-surface-strong"
         >
-          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-soft text-brand">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand">
             <Package className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
@@ -61,9 +61,9 @@ export function AccountOverviewClient() {
 
         <Link
           href="/account/addresses"
-          className="flex items-center gap-4 rounded-xl bg-surface p-5 transition-colors hover:bg-surface-strong"
+          className="flex items-center gap-4 rounded-2xl bg-surface p-4 transition-colors hover:bg-surface-strong"
         >
-          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-canvas text-ink">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-canvas text-ink">
             <MapPin className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
@@ -76,9 +76,9 @@ export function AccountOverviewClient() {
 
         <Link
           href="/cart"
-          className="flex items-center gap-4 rounded-xl bg-surface p-5 transition-colors hover:bg-surface-strong"
+          className="flex items-center gap-4 rounded-2xl bg-surface p-4 transition-colors hover:bg-surface-strong"
         >
-          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-canvas text-ink">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-canvas text-ink">
             <ShoppingCart className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
@@ -92,7 +92,7 @@ export function AccountOverviewClient() {
 
       {/* Customer Info + Default Address */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <section className="flex flex-col justify-between gap-4 rounded-xl bg-surface p-5">
+        <section className="flex flex-col justify-between gap-4 rounded-2xl bg-surface p-4">
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 text-base font-bold text-ink">
@@ -128,7 +128,7 @@ export function AccountOverviewClient() {
           </div>
         </section>
 
-        <section className="flex flex-col justify-between gap-4 rounded-xl bg-surface p-5">
+        <section className="flex flex-col justify-between gap-4 rounded-2xl bg-surface p-4">
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 text-base font-bold text-ink">

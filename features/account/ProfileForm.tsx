@@ -72,7 +72,7 @@ export function ProfileForm() {
       {savedNotice ? (
         <div
           role="status"
-          className="flex items-center gap-2 rounded-lg bg-success-bg px-4 py-3 text-sm font-semibold text-success"
+          className="flex items-center gap-2 rounded-xl bg-success-bg p-4 text-sm font-semibold text-success"
         >
           <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>اطلاعات پروفایل با موفقیت ذخیره شد.</span>
@@ -82,7 +82,7 @@ export function ProfileForm() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="flex flex-col gap-5 rounded-xl bg-surface p-5 sm:p-6"
+        className="flex flex-col gap-5 rounded-2xl bg-surface p-4"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input

@@ -9,10 +9,10 @@ import {
   Truck,
   Wrench,
 } from "lucide-react";
+import { Price } from "@/components/shared/TomanIcon";
 import { Container } from "@/components/ui/Container";
 import { SHIPPING_CONFIG, STORE_INFO } from "@/constants/store";
 import { CATEGORIES } from "@/data/categories";
-import { formatPrice } from "@/lib/format";
 
 const TRUST_FEATURES = [
   {
@@ -23,7 +23,15 @@ const TRUST_FEATURES = [
   {
     icon: Truck,
     title: "ارسال سریع سراسری",
-    description: `ارسال رایگان سفارش‌های بالای ${formatPrice(SHIPPING_CONFIG.freeShippingThreshold)}`,
+    description: (
+      <>
+        ارسال رایگان سفارش‌های بالای{" "}
+        <Price
+          amount={SHIPPING_CONFIG.freeShippingThreshold}
+          iconClassName="size-3.5 mb-0.5"
+        />
+      </>
+    ),
   },
   {
     icon: Headphones,
@@ -44,9 +52,9 @@ export function StoreFooter() {
               return (
                 <div
                   key={feature.title}
-                  className="flex items-start gap-3.5 rounded-xl bg-dark-elevated p-4"
+                  className="flex items-start gap-3.5 rounded-2xl bg-dark-elevated p-4"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="flex flex-col gap-1">
@@ -70,7 +78,7 @@ export function StoreFooter() {
           {/* Brand Column */}
           <div className="flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand text-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-white">
                 <Wrench className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="flex flex-col">

@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { Truck } from "lucide-react";
+import { Price } from "@/components/shared/TomanIcon";
 import { Badge } from "@/components/ui/Badge";
 import { SHIPPING_CONFIG } from "@/constants/store";
 import { cn } from "@/lib/cn";
-import { formatPrice, toPersianDigits } from "@/lib/format";
+import { toPersianDigits } from "@/lib/format";
 import type { CartTotals, DiscountCode } from "@/types/cart";
 
 interface CartSummaryProps {
@@ -27,7 +28,7 @@ export function CartSummary({
   return (
     <aside
       className={cn(
-        "flex flex-col gap-5 rounded-xl bg-surface p-5 sm:p-6",
+        "flex flex-col gap-5 rounded-2xl bg-surface p-4",
         className
       )}
     >
@@ -41,7 +42,7 @@ export function CartSummary({
       {/* Free Shipping Indicator */}
       <div
         className={cn(
-          "flex items-start gap-2.5 rounded-lg p-3 text-xs leading-5",
+          "flex items-start gap-2.5 rounded-xl p-4 text-xs leading-5",
           totals.isFreeShipping
             ? "bg-success-bg text-success"
             : "bg-canvas text-ink-secondary"
@@ -57,10 +58,17 @@ export function CartSummary({
             <p>
               با افزودن{" "}
               <strong className="font-bold text-ink">
-                {formatPrice(totals.freeShippingRemaining)}
+                <Price
+                  amount={totals.freeShippingRemaining}
+                  iconClassName="size-3.5 mb-0.5"
+                />
               </strong>{" "}
               دیگر، ارسال سفارش شما رایگان می‌شود (آستانه ارسال رایگان:{" "}
-              {formatPrice(SHIPPING_CONFIG.freeShippingThreshold)}).
+              <Price
+                amount={SHIPPING_CONFIG.freeShippingThreshold}
+                iconClassName="size-3.5 mb-0.5"
+              />
+              ).
             </p>
           )}
         </div>
@@ -70,7 +78,7 @@ export function CartSummary({
         <div className="flex items-center justify-between gap-2">
           <dt className="text-ink-secondary">جمع کل کالاها</dt>
           <dd className="font-semibold text-ink">
-            {formatPrice(totals.originalSubtotal)}
+            <Price amount={totals.originalSubtotal} iconClassName="size-4 mb-0.5" />
           </dd>
         </div>
 
@@ -78,7 +86,11 @@ export function CartSummary({
           <div className="flex items-center justify-between gap-2 text-success">
             <dt>تخفیف محصولات</dt>
             <dd className="font-semibold">
-              {formatPrice(totals.productDiscountTotal)}−
+              <Price
+                amount={totals.productDiscountTotal}
+                suffix="−"
+                iconClassName="size-4 mb-0.5"
+              />
             </dd>
           </div>
         ) : null}
@@ -92,7 +104,11 @@ export function CartSummary({
               </Badge>
             </dt>
             <dd className="font-semibold">
-              {formatPrice(totals.couponDiscountTotal)}−
+              <Price
+                amount={totals.couponDiscountTotal}
+                suffix="−"
+                iconClassName="size-4 mb-0.5"
+              />
             </dd>
           </div>
         ) : null}
@@ -103,7 +119,7 @@ export function CartSummary({
             {totals.isFreeShipping ? (
               <span className="text-success">رایگان</span>
             ) : (
-              formatPrice(totals.shippingCost)
+              <Price amount={totals.shippingCost} iconClassName="size-4 mb-0.5" />
             )}
           </dd>
         </div>
@@ -112,13 +128,16 @@ export function CartSummary({
       <div className="border-t border-line pt-4">
         <div className="flex items-baseline justify-between gap-2">
           <span className="text-sm font-bold text-ink">مبلغ قابل پرداخت</span>
-          <span className="text-xl font-extrabold text-ink">
-            {formatPrice(totals.payableTotal)}
-          </span>
+          <Price
+            amount={totals.payableTotal}
+            className="text-xl font-extrabold text-ink"
+            iconClassName="size-5 mb-1"
+          />
         </div>
         {totalSavings > 0 ? (
           <p className="mt-1.5 text-xs font-medium text-success">
-            سود شما از این خرید: {formatPrice(totalSavings)}
+            سود شما از این خرید:{" "}
+            <Price amount={totalSavings} iconClassName="size-3.5 mb-0.5" />
           </p>
         ) : null}
       </div>

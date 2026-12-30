@@ -33,8 +33,8 @@ export function AccountSidebar() {
   return (
     <aside className="flex flex-col gap-4">
       {/* Customer Card */}
-      <div className="flex items-center gap-3.5 rounded-xl bg-dark p-5 text-white">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand text-base font-extrabold text-white">
+      <div className="flex items-center gap-3.5 rounded-2xl bg-dark p-4 text-white">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand text-base font-extrabold text-white">
           {customer.firstName.slice(0, 1)}
         </div>
         <div className="min-w-0 flex-1">
@@ -50,7 +50,7 @@ export function AccountSidebar() {
       {/* Navigation Links (horizontal scrollable on mobile, stacked on desktop) */}
       <nav
         aria-label="منوی حساب کاربری"
-        className="flex flex-row gap-1.5 overflow-x-auto rounded-xl bg-surface p-2 lg:flex-col"
+        className="flex flex-row gap-1.5 overflow-x-auto rounded-2xl bg-surface p-4 lg:flex-col"
       >
         {ACCOUNT_NAV_ITEMS.map((item) => {
           const Icon = item.icon;

@@ -30,8 +30,8 @@ async function SearchResultsContent({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="rounded-xl bg-surface p-5 sm:p-6">
-        <div className="mb-4 flex flex-col gap-1">
+      <div className="rounded-2xl bg-surface p-4">
+        <div className="mb-4 flex flex-col items-center gap-1 text-center sm:items-start sm:text-start">
           <h1 className="text-2xl font-extrabold text-ink">
             {query ? `نتایج جستجو برای «${query}»` : "جستجوی محصولات"}
           </h1>

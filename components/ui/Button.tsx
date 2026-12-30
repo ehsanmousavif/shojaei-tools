@@ -96,6 +96,7 @@ interface ButtonLinkProps {
   size?: ButtonSize;
   fullWidth?: boolean;
   className?: string;
+  onClick?: () => void;
   children: ReactNode;
 }
 
@@ -105,11 +106,13 @@ export function ButtonLink({
   size = "md",
   fullWidth = false,
   className,
+  onClick,
   children,
 }: ButtonLinkProps) {
   return (
     <Link
       href={href}
+      onClick={onClick}
       className={getButtonClasses({ variant, size, fullWidth, className })}
     >
       {children}

@@ -7,10 +7,10 @@ import {
   Package,
   RefreshCw,
 } from "lucide-react";
+import { Price } from "@/components/shared/TomanIcon";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { MOCK_ORDERS } from "@/data/orders";
-import { formatPrice } from "@/lib/format";
 import { useStore } from "@/providers/StoreProvider";
 
 interface PaymentResultViewProps {
@@ -37,7 +37,7 @@ export function PaymentResultView({
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6">
       <div
-        className={`flex flex-col items-center rounded-xl px-6 py-10 text-center ${
+        className={`flex flex-col items-center rounded-2xl p-4 text-center ${
           isSuccess ? "bg-success-bg" : "bg-danger-bg"
         }`}
       >
@@ -71,7 +71,7 @@ export function PaymentResultView({
       </div>
 
       {/* Order Summary Box */}
-      <div className="rounded-xl bg-surface p-6">
+      <div className="rounded-2xl bg-surface p-4">
         <h2 className="mb-4 text-base font-bold text-ink">
           اطلاعات سفارش و تراکنش
         </h2>
@@ -86,7 +86,7 @@ export function PaymentResultView({
           <div className="flex items-center justify-between gap-4 py-3">
             <dt className="text-ink-muted">مبلغ سفارش</dt>
             <dd className="font-extrabold text-ink">
-              {formatPrice(order.totalAmount)}
+              <Price amount={order.totalAmount} iconClassName="size-4 mb-0.5" />
             </dd>
           </div>
           <div className="flex items-center justify-between gap-4 py-3">
@@ -110,7 +110,7 @@ export function PaymentResultView({
         </dl>
 
         {!isSuccess ? (
-          <p className="mt-4 rounded-lg bg-canvas p-3.5 text-xs leading-5 text-ink-secondary">
+          <p className="mt-4 rounded-xl bg-canvas p-4 text-xs leading-5 text-ink-secondary">
             در صورتی که وجه از حساب بانکی شما کسر شده باشد، طبق مقررات شبکه
             شاپرک حداکثر ظرف ۷۲ ساعت به‌صورت خودکار به حساب شما بازگردانده خواهد
             شد.

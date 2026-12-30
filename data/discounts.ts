@@ -11,7 +11,7 @@ export const DISCOUNT_CODES: readonly DiscountCode[] = [
   },
   {
     code: "ABZAR500",
-    title: "۵۰۰٬۰۰۰ تومان تخفیف سفارش کارگاهی",
+    title: "۵۰۰,۰۰۰ تومان تخفیف سفارش کارگاهی",
     type: "fixed",
     value: 500_000,
     minOrderAmount: 4_000_000,

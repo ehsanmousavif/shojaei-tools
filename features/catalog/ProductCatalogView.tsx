@@ -121,7 +121,7 @@ export function ProductCatalogView({
       ) : null}
 
       {/* Filter & Sort Toolbar */}
-      <div className="flex flex-col gap-4 rounded-xl bg-surface p-4">
+      <div className="flex flex-col gap-4 rounded-2xl bg-surface p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <button
@@ -174,7 +174,7 @@ export function ProductCatalogView({
             mobileFiltersOpen ? "flex" : "hidden"
           } lg:flex flex-wrap items-center gap-3 border-t border-line pt-4`}
         >
-          <label className="inline-flex h-10 items-center gap-2 rounded-lg bg-canvas px-3.5 text-sm font-medium text-ink cursor-pointer">
+          <label className="inline-flex h-10 items-center gap-2 rounded-xl bg-canvas px-3.5 text-sm font-medium text-ink cursor-pointer">
             <input
               type="checkbox"
               checked={inStockOnly}
@@ -187,7 +187,7 @@ export function ProductCatalogView({
             <span>فقط کالاهای موجود</span>
           </label>
 
-          <label className="inline-flex h-10 items-center gap-2 rounded-lg bg-canvas px-3.5 text-sm font-medium text-ink cursor-pointer">
+          <label className="inline-flex h-10 items-center gap-2 rounded-xl bg-canvas px-3.5 text-sm font-medium text-ink cursor-pointer">
             <input
               type="checkbox"
               checked={discountedOnly}
@@ -224,7 +224,7 @@ export function ProductCatalogView({
       {/* Product Grid or Empty State */}
       {paginated.items.length > 0 ? (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4">
             {paginated.items.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

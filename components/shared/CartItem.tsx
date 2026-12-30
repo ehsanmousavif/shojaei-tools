@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { Trash2 } from "lucide-react";
 import { ProductPrice } from "@/components/shared/ProductPrice";
 import { QuantitySelector } from "@/components/shared/QuantitySelector";
+import { Price } from "@/components/shared/TomanIcon";
 import { getEffectivePrice } from "@/lib/catalog";
-import { formatPrice } from "@/lib/format";
+import { useProductSheet } from "@/providers/ProductSheetProvider";
 import type { Product } from "@/types/product";
 
 interface CartItemProps {
@@ -22,24 +22,27 @@ export function CartItem({
   onQuantityChange,
   onRemove,
 }: CartItemProps) {
+  const { openProductSheet } = useProductSheet();
   const unitPrice = getEffectivePrice(product);
   const lineTotal = unitPrice * quantity;
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-4 rounded-2xl bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-4">
-        <Link
-          href={`/products/${product.slug}`}
-          className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-canvas"
+        <button
+          type="button"
+          onClick={() => openProductSheet(product)}
+          aria-label={`مشاهده جزئیات ${product.name}`}
+          className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-canvas cursor-pointer"
         >
           <Image
             src={product.image}
             alt={product.name}
             fill
             sizes="96px"
-            className="object-contain p-1.5"
+            className="object-contain p-4"
           />
-        </Link>
+        </button>
 
         <div className="flex flex-col gap-1.5">
           <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
@@ -49,12 +52,13 @@ export function CartItem({
               {product.sku}
             </span>
           </div>
-          <Link
-            href={`/products/${product.slug}`}
-            className="text-sm sm:text-base font-bold leading-6 text-ink hover:text-brand transition-colors"
+          <button
+            type="button"
+            onClick={() => openProductSheet(product)}
+            className="text-start text-sm sm:text-base font-bold leading-6 text-ink hover:text-brand transition-colors cursor-pointer"
           >
             {product.name}
-          </Link>
+          </button>
           <div className="flex items-center gap-2 text-xs text-ink-secondary">
             <span>قیمت واحد ({product.salesUnit}):</span>
             <ProductPrice
@@ -79,9 +83,11 @@ export function CartItem({
 
         <div className="flex flex-col items-end min-w-32">
           <span className="text-xs text-ink-muted">جمع ردیف</span>
-          <span className="text-base font-extrabold text-ink">
-            {formatPrice(lineTotal)}
-          </span>
+          <Price
+            amount={lineTotal}
+            className="text-base font-extrabold text-ink"
+            iconClassName="size-4 mb-0.5"
+          />
         </div>
 
         <button

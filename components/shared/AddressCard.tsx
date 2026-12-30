@@ -34,7 +34,7 @@ export function AddressCard({
   return (
     <div
       className={cn(
-        "flex flex-col justify-between gap-4 rounded-xl p-5 transition-colors",
+        "flex flex-col justify-between gap-4 rounded-2xl p-4 transition-colors",
         selected
           ? "bg-brand-soft ring-2 ring-brand"
           : "bg-surface hover:bg-surface-strong/60"

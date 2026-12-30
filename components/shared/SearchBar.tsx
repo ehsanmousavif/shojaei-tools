@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo, useState, type FormEvent } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
+import { Price } from "@/components/shared/TomanIcon";
 import { PRODUCTS } from "@/data/products";
 import { cn } from "@/lib/cn";
-import { formatPrice } from "@/lib/format";
+import { useProductSheet } from "@/providers/ProductSheetProvider";
 
 interface SearchBarProps {
   initialQuery?: string;
@@ -24,6 +24,7 @@ export function SearchBar({
   onAfterNavigate,
 }: SearchBarProps) {
   const router = useRouter();
+  const { openProductSheet } = useProductSheet();
   const [query, setQuery] = useState(initialQuery);
   const [isFocused, setIsFocused] = useState(false);
 
@@ -70,7 +71,7 @@ export function SearchBar({
           placeholder={placeholder}
           aria-label="جستجوی محصولات"
           className={cn(
-            "h-11 w-full rounded-lg pr-10 pl-20 text-sm transition-colors",
+            "h-11 w-full rounded-xl pr-10 pl-20 text-sm transition-colors",
             isDark
               ? "bg-white/10 text-white placeholder:text-white/55 focus:bg-white/15 focus:ring-2 focus:ring-brand/60"
               : "bg-surface text-ink placeholder:text-ink-muted focus:bg-canvas focus:ring-2 focus:ring-brand/30"
@@ -106,28 +107,31 @@ export function SearchBar({
 
       {isFocused && suggestions.length > 0 ? (
         <div
-          className="absolute inset-x-0 top-full z-40 mt-2 overflow-hidden rounded-xl border border-line bg-canvas p-2 text-ink"
+          className="absolute inset-x-0 top-full z-40 mt-2 overflow-hidden rounded-2xl border border-line bg-canvas p-4 text-ink"
           role="listbox"
           aria-label="پیشنهادهای جستجو"
         >
           {suggestions.map((item) => (
-            <Link
+            <button
               key={item.id}
-              href={`/products/${item.slug}`}
+              type="button"
               onClick={() => {
                 setIsFocused(false);
                 onAfterNavigate?.();
+                openProductSheet(item);
               }}
-              className="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-surface"
+              className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-start text-sm transition-colors hover:bg-surface cursor-pointer"
             >
               <div className="min-w-0">
                 <p className="truncate font-semibold text-ink">{item.name}</p>
                 <p className="text-xs text-ink-muted">{item.brand}</p>
               </div>
-              <span className="shrink-0 text-xs font-bold text-brand">
-                {formatPrice(item.discountedPrice ?? item.price)}
-              </span>
-            </Link>
+              <Price
+                amount={item.discountedPrice ?? item.price}
+                className="shrink-0 text-xs font-bold text-brand"
+                iconClassName="size-3.5 mb-0.5"
+              />
+            </button>
           ))}
         </div>
       ) : null}

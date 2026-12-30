@@ -30,9 +30,9 @@ export function OrderTimeline({
   if (isCancelled || isPaymentFailed) {
     const meta = ORDER_STATUS_META[status];
     return (
-      <div className="rounded-xl bg-danger-bg p-5 sm:p-6">
+      <div className="rounded-2xl bg-danger-bg p-4">
         <div className="flex items-start gap-3.5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-canvas text-danger">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-canvas text-danger">
             {isCancelled ? (
               <Ban className="h-5 w-5" aria-hidden="true" />
             ) : (
@@ -58,7 +58,7 @@ export function OrderTimeline({
   const currentStepIndex = getOrderWorkflowStepIndex(status);
 
   return (
-    <div className="rounded-xl bg-surface p-5 sm:p-6">
+    <div className="rounded-2xl bg-surface p-4">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-base font-bold text-ink">مراحل پیگیری سفارش</h3>
         {updatedAtLabel ? (
@@ -79,7 +79,7 @@ export function OrderTimeline({
             <li
               key={step.status}
               className={cn(
-                "relative flex items-start gap-3 rounded-lg p-3 lg:flex-col lg:items-center lg:text-center",
+                "relative flex items-start gap-3 rounded-xl p-4 lg:flex-col lg:items-center lg:text-center",
                 isCurrent
                   ? "bg-brand-soft"
                   : isCompleted
@@ -127,7 +127,7 @@ export function OrderTimeline({
       </ol>
 
       {statusNote ? (
-        <p className="mt-4 rounded-lg bg-canvas px-4 py-3 text-xs sm:text-sm text-ink-secondary">
+        <p className="mt-4 rounded-xl bg-canvas p-4 text-xs sm:text-sm text-ink-secondary">
           {statusNote}
         </p>
       ) : null}

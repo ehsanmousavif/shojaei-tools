@@ -76,11 +76,11 @@ export default async function CategoryPage({
           ]}
         />
 
-        <div className="mb-8 rounded-xl bg-surface p-6 sm:p-8">
+        <div className="mb-8 rounded-2xl bg-surface p-4 text-center sm:text-start">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-ink">
             {category.name}
           </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-ink-secondary">
+          <p className="mx-auto mt-2 max-w-3xl text-sm leading-6 text-ink-secondary sm:mx-0">
             {category.description}
           </p>
         </div>

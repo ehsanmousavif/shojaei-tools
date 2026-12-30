@@ -33,7 +33,7 @@ export function QuantitySelector({
   return (
     <div
       className={cn(
-        "inline-flex items-center rounded-lg bg-surface-strong p-1",
+        "inline-flex items-center rounded-xl bg-surface-strong p-1",
         disabled && "opacity-50",
         className
       )}

@@ -5,7 +5,8 @@ import {
   OrderStatusBadge,
   PaymentStatusBadge,
 } from "@/components/shared/OrderStatusBadge";
-import { formatPrice, toPersianDigits } from "@/lib/format";
+import { Price } from "@/components/shared/TomanIcon";
+import { toPersianDigits } from "@/lib/format";
 import type { Order } from "@/types/order";
 
 interface OrderCardProps {
@@ -16,7 +17,7 @@ export function OrderCard({ order }: OrderCardProps) {
   const totalQuantity = order.items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <article className="flex flex-col gap-4 rounded-xl bg-surface p-5 transition-colors hover:bg-surface-strong/60">
+    <article className="flex flex-col gap-4 rounded-2xl bg-surface p-4 transition-colors hover:bg-surface-strong/60">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <div className="flex flex-col gap-0.5">
@@ -33,9 +34,11 @@ export function OrderCard({ order }: OrderCardProps) {
           </div>
           <div className="flex flex-col gap-0.5">
             <span className="text-xs text-ink-muted">مبلغ کل</span>
-            <span className="text-sm font-extrabold text-ink">
-              {formatPrice(order.totalAmount)}
-            </span>
+            <Price
+              amount={order.totalAmount}
+              className="text-sm font-extrabold text-ink"
+              iconClassName="size-3.5 mb-0.5"
+            />
           </div>
         </div>
 
@@ -50,7 +53,7 @@ export function OrderCard({ order }: OrderCardProps) {
           {order.items.slice(0, 4).map((item) => (
             <div
               key={item.productId}
-              className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-canvas p-1"
+              className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-canvas p-1"
               title={item.productName}
             >
               <Image

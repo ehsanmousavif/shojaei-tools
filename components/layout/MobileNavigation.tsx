@@ -44,7 +44,7 @@ export function MobileNavigation({
       />
 
       <div className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col bg-canvas">
-        <div className="flex items-center justify-between bg-dark px-4 py-4 text-white">
+        <div className="flex items-center justify-between bg-dark p-4 text-white">
           <div className="flex flex-col">
             <span className="text-base font-extrabold">{STORE_INFO.name}</span>
             <span className="text-[11px] text-white/70">
@@ -105,7 +105,7 @@ export function MobileNavigation({
             {CATEGORIES.map((category) => (
               <div
                 key={category.id}
-                className="rounded-lg bg-surface p-3 mb-2"
+                className="rounded-2xl bg-surface p-4 mb-2"
               >
                 <Link
                   href={`/categories/${category.slug}`}
@@ -121,7 +121,7 @@ export function MobileNavigation({
                       key={sub.id}
                       href={`/categories/${category.slug}?subcategory=${sub.slug}`}
                       onClick={onClose}
-                      className="rounded-md bg-canvas px-2.5 py-1 text-xs text-ink-secondary"
+                      className="rounded-xl bg-canvas px-2.5 py-1 text-xs text-ink-secondary"
                     >
                       {sub.name}
                     </Link>

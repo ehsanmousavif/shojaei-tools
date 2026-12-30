@@ -60,7 +60,7 @@ export function LoginForm() {
       {serverError ? (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-lg bg-danger-bg p-3.5 text-xs leading-5 text-danger"
+          className="flex items-start gap-2.5 rounded-xl bg-danger-bg p-4 text-xs leading-5 text-danger"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{serverError}</span>
@@ -97,7 +97,7 @@ export function LoginForm() {
         </Button>
       </form>
 
-      <div className="rounded-lg bg-surface p-3.5 text-xs leading-5 text-ink-muted">
+      <div className="rounded-xl bg-surface p-4 text-xs leading-5 text-ink-muted">
         این بخش صرفاً رابط کاربری ورود با رمز یک‌بارمصرف است و در این مرحله
         پیامک واقعی ارسال نمی‌شود. برای تست حالت خطا می‌توانید شماره{" "}
         <span dir="ltr" className="font-mono font-semibold text-ink">

@@ -68,7 +68,7 @@ export function AddressForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-4 rounded-xl bg-surface p-5 sm:p-6"
+      className="flex flex-col gap-4 rounded-2xl bg-surface p-4"
     >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Input
@@ -147,7 +147,7 @@ export function AddressForm({
           required
         />
 
-        <label className="flex h-11 items-center gap-2.5 rounded-lg bg-canvas px-3.5 text-sm font-medium text-ink cursor-pointer">
+        <label className="flex h-11 items-center gap-2.5 rounded-xl bg-canvas px-3.5 text-sm font-medium text-ink cursor-pointer">
           <input
             type="checkbox"
             checked={values.isDefault}

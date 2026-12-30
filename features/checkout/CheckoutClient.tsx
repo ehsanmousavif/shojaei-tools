@@ -17,13 +17,14 @@ import { AddressCard } from "@/components/shared/AddressCard";
 import { AddressForm } from "@/components/shared/AddressForm";
 import { CartSummary } from "@/components/shared/CartSummary";
 import { EmptyState } from "@/components/shared/EmptyState";
+import { Price } from "@/components/shared/TomanIcon";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { SHIPPING_CONFIG } from "@/constants/store";
 import { PRODUCTS_BY_ID } from "@/data/products";
 import { getEffectivePrice } from "@/lib/catalog";
-import { formatPrice, toPersianDigits } from "@/lib/format";
+import { toPersianDigits } from "@/lib/format";
 import { useStore } from "@/providers/StoreProvider";
 import type { AddressFormValues } from "@/types/customer";
 
@@ -142,7 +143,7 @@ export function CheckoutClient() {
         <section className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-dark text-xs font-bold text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-dark text-xs font-bold text-white">
                 ۱
               </span>
               <h2 className="text-lg font-bold text-ink">
@@ -193,10 +194,10 @@ export function CheckoutClient() {
         </section>
 
         {/* Step 2: Review Ordered Items */}
-        <section className="flex flex-col gap-4 rounded-xl bg-surface p-5 sm:p-6">
+        <section className="flex flex-col gap-4 rounded-2xl bg-surface p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-dark text-xs font-bold text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-dark text-xs font-bold text-white">
                 ۲
               </span>
               <h2 className="text-lg font-bold text-ink">
@@ -220,7 +221,7 @@ export function CheckoutClient() {
                   className="flex flex-wrap items-center justify-between gap-4 py-3.5 first:pt-1 last:pb-0"
                 >
                   <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-canvas p-1">
+                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-canvas p-1">
                       <Image
                         src={product.image}
                         alt={product.name}
@@ -235,14 +236,19 @@ export function CheckoutClient() {
                       </p>
                       <p className="mt-0.5 text-xs text-ink-muted">
                         تعداد: {toPersianDigits(quantity)} {product.salesUnit} ×{" "}
-                        {formatPrice(effectiveUnitPrice)}
+                        <Price
+                          amount={effectiveUnitPrice}
+                          iconClassName="size-3.5 mb-0.5"
+                        />
                       </p>
                     </div>
                   </div>
 
-                  <span className="text-sm font-extrabold text-ink">
-                    {formatPrice(effectiveUnitPrice * quantity)}
-                  </span>
+                  <Price
+                    amount={effectiveUnitPrice * quantity}
+                    className="text-sm font-extrabold text-ink"
+                    iconClassName="size-3.5 mb-0.5"
+                  />
                 </li>
               );
             })}
@@ -250,16 +256,16 @@ export function CheckoutClient() {
         </section>
 
         {/* Step 3: Discount Code */}
-        <section className="flex flex-col gap-4 rounded-xl bg-surface p-5 sm:p-6">
+        <section className="flex flex-col gap-4 rounded-2xl bg-surface p-4">
           <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-dark text-xs font-bold text-white">
+            <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-dark text-xs font-bold text-white">
               ۳
             </span>
             <h2 className="text-lg font-bold text-ink">کد تخفیف</h2>
           </div>
 
           {appliedDiscount ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-success-bg px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-success-bg p-4">
               <div className="flex items-center gap-2 text-sm font-semibold text-success">
                 <Tag className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{appliedDiscount.title}</span>
@@ -323,16 +329,16 @@ export function CheckoutClient() {
         </section>
 
         {/* Step 4: Final Confirmation */}
-        <section className="flex flex-col gap-4 rounded-xl bg-surface p-5 sm:p-6">
+        <section className="flex flex-col gap-4 rounded-2xl bg-surface p-4">
           <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-dark text-xs font-bold text-white">
+            <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-dark text-xs font-bold text-white">
               ۴
             </span>
             <h2 className="text-lg font-bold text-ink">تایید نهایی سفارش</h2>
           </div>
 
           {selectedAddress ? (
-            <div className="flex items-start gap-3 rounded-lg bg-canvas p-4 text-xs sm:text-sm text-ink-secondary">
+            <div className="flex items-start gap-3 rounded-xl bg-canvas p-4 text-xs sm:text-sm text-ink-secondary">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
               <div className="flex flex-col gap-1">
                 <p className="font-bold text-ink">
@@ -362,7 +368,10 @@ export function CheckoutClient() {
             <span className="leading-6">
               اطلاعات اقلام سفارش، نشانی تحویل و مبلغ نهایی{" "}
               <strong className="font-extrabold text-ink">
-                {formatPrice(totals.payableTotal)}
+                <Price
+                  amount={totals.payableTotal}
+                  iconClassName="size-3.5 mb-0.5"
+                />
               </strong>{" "}
               را بررسی و تایید می‌کنم.
             </span>
@@ -391,8 +400,11 @@ export function CheckoutClient() {
             onClick={() => handleCheckoutAction("success")}
           >
             <CreditCard className="h-4 w-4" aria-hidden="true" />
-            <span>
-              پرداخت نهایی ({formatPrice(totals.payableTotal)})
+            <span className="inline-flex items-center gap-1">
+              <span>پرداخت نهایی</span>
+              <span>(</span>
+              <Price amount={totals.payableTotal} iconClassName="size-4 mb-0.5" />
+              <span>)</span>
             </span>
           </Button>
 

@@ -32,7 +32,7 @@ export function Select({
         <select
           id={id}
           className={cn(
-            "h-11 w-full appearance-none rounded-lg border border-line bg-canvas pr-3.5 pl-9 text-sm font-medium text-ink transition-colors focus:border-brand cursor-pointer",
+            "h-11 w-full appearance-none rounded-xl border border-line bg-canvas pr-3.5 pl-9 text-sm font-medium text-ink transition-colors focus:border-brand cursor-pointer",
             className
           )}
           {...rest}

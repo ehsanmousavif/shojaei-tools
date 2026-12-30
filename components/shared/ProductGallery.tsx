@@ -31,9 +31,9 @@ export function ProductGallery({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-surface">
+      <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-surface">
         {showingVideo && hasVideo ? (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-dark p-6 text-center text-white">
+          <div className="flex h-full w-full flex-col items-center justify-center bg-dark p-4 text-center text-white">
             <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand text-white">
               <Play className="h-7 w-7 fill-current" aria-hidden="true" />
             </div>
@@ -61,7 +61,7 @@ export function ProductGallery({
             priority
             sizes="(max-width: 1024px) 100vw, 48vw"
             className={cn(
-              "object-contain p-4 sm:p-8",
+              "object-contain p-4",
               isOutOfStock && "opacity-60 grayscale"
             )}
           />

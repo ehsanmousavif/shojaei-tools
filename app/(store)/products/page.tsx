@@ -63,7 +63,7 @@ export default function ProductsPage({
           ]}
         />
 
-        <div className="mb-8 flex flex-col gap-2">
+        <div className="mb-8 flex flex-col items-center gap-2 text-center sm:items-start sm:text-start">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-ink">
             فهرست محصولات فروشگاه
           </h1>

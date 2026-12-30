@@ -31,7 +31,7 @@ export function Input({
         id={id}
         aria-invalid={Boolean(error) || undefined}
         className={cn(
-          "h-11 w-full rounded-lg border bg-canvas px-3.5 text-sm text-ink placeholder:text-ink-muted transition-colors",
+          "h-11 w-full rounded-xl border bg-canvas px-3.5 text-sm text-ink placeholder:text-ink-muted transition-colors",
           error
             ? "border-danger focus:border-danger"
             : "border-line focus:border-brand",
@@ -80,7 +80,7 @@ export function Textarea({
         rows={rows}
         aria-invalid={Boolean(error) || undefined}
         className={cn(
-          "w-full rounded-lg border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors resize-y",
+          "w-full rounded-xl border bg-canvas p-4 text-sm text-ink placeholder:text-ink-muted transition-colors resize-y",
           error
             ? "border-danger focus:border-danger"
             : "border-line focus:border-brand",

@@ -20,11 +20,11 @@ export function SectionHeader({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-end justify-between gap-4 mb-6",
+        "mb-6 flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:flex-wrap sm:items-end sm:gap-4 sm:text-start",
         className
       )}
     >
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col items-center gap-1 sm:items-start">
         <h2 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
           {title}
         </h2>

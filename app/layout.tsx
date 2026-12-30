@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { STORE_INFO } from "@/constants/store";
+import { ProductSheetProvider } from "@/providers/ProductSheetProvider";
 import { StoreProvider } from "@/providers/StoreProvider";
 import "./globals.css";
 
@@ -57,7 +58,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`light ${peyda.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
-        <StoreProvider>{children}</StoreProvider>
+        <StoreProvider>
+          <ProductSheetProvider>{children}</ProductSheetProvider>
+        </StoreProvider>
       </body>
     </html>
   );

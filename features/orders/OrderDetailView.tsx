@@ -15,12 +15,13 @@ import {
   PaymentStatusBadge,
 } from "@/components/shared/OrderStatusBadge";
 import { OrderTimeline } from "@/components/shared/OrderTimeline";
+import { Price } from "@/components/shared/TomanIcon";
 import { ButtonLink } from "@/components/ui/Button";
 import {
   formatPhoneDisplay,
-  formatPrice,
   toPersianDigits,
 } from "@/lib/format";
+import { useProductSheet } from "@/providers/ProductSheetProvider";
 import { useStore } from "@/providers/StoreProvider";
 import type { Order } from "@/types/order";
 
@@ -34,6 +35,7 @@ export function OrderDetailView({
   initialOrder,
 }: OrderDetailViewProps) {
   const { getOrderByIdFromStore } = useStore();
+  const { openProductSheet } = useProductSheet();
   const order = getOrderByIdFromStore(orderId) ?? initialOrder;
 
   if (!order) {
@@ -91,7 +93,7 @@ export function OrderDetailView({
 
       {/* Delivery Address & Payment Information */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <section className="flex flex-col gap-3 rounded-xl bg-surface p-5">
+        <section className="flex flex-col gap-3 rounded-2xl bg-surface p-4">
           <h2 className="flex items-center gap-2 text-base font-bold text-ink">
             <MapPin className="h-4 w-4 text-brand" aria-hidden="true" />
             نشانی تحویل سفارش
@@ -118,7 +120,7 @@ export function OrderDetailView({
           </div>
         </section>
 
-        <section className="flex flex-col gap-3 rounded-xl bg-surface p-5">
+        <section className="flex flex-col gap-3 rounded-2xl bg-surface p-4">
           <div className="flex items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-base font-bold text-ink">
               <CreditCard className="h-4 w-4 text-brand" aria-hidden="true" />
@@ -157,7 +159,7 @@ export function OrderDetailView({
       </div>
 
       {/* Purchased Products Table/List */}
-      <section className="rounded-xl bg-surface p-5 sm:p-6">
+      <section className="rounded-2xl bg-surface p-4">
         <h2 className="mb-4 text-base font-bold text-ink">
           اقلام سفارش ({toPersianDigits(order.items.length)} ردیف)
         </h2>
@@ -171,9 +173,11 @@ export function OrderDetailView({
                 className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-center gap-4 min-w-0">
-                  <Link
-                    href={`/products/${item.productSlug}`}
-                    className="relative h-18 w-18 shrink-0 overflow-hidden rounded-lg bg-canvas p-1"
+                  <button
+                    type="button"
+                    onClick={() => openProductSheet(item.productSlug)}
+                    aria-label={`مشاهده جزئیات ${item.productName}`}
+                    className="relative h-18 w-18 shrink-0 overflow-hidden rounded-xl bg-canvas p-1 cursor-pointer"
                   >
                     <Image
                       src={item.productImage}
@@ -182,14 +186,15 @@ export function OrderDetailView({
                       sizes="72px"
                       className="object-contain p-1"
                     />
-                  </Link>
+                  </button>
                   <div className="min-w-0">
-                    <Link
-                      href={`/products/${item.productSlug}`}
-                      className="text-sm font-bold leading-6 text-ink hover:text-brand transition-colors"
+                    <button
+                      type="button"
+                      onClick={() => openProductSheet(item.productSlug)}
+                      className="text-start text-sm font-bold leading-6 text-ink hover:text-brand transition-colors cursor-pointer"
                     >
                       {item.productName}
-                    </Link>
+                    </button>
                     <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-ink-muted">
                       <span dir="ltr" className="font-mono">
                         {item.sku}
@@ -197,7 +202,13 @@ export function OrderDetailView({
                       <span>
                         تعداد: {toPersianDigits(item.quantity)} {item.salesUnit}
                       </span>
-                      <span>قیمت واحد: {formatPrice(finalUnit)}</span>
+                      <span>
+                        قیمت واحد:{" "}
+                        <Price
+                          amount={finalUnit}
+                          iconClassName="size-3.5 mb-0.5"
+                        />
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -206,9 +217,11 @@ export function OrderDetailView({
                   <span className="text-xs text-ink-muted sm:hidden">
                     جمع ردیف
                   </span>
-                  <span className="text-base font-extrabold text-ink">
-                    {formatPrice(finalUnit * item.quantity)}
-                  </span>
+                  <Price
+                    amount={finalUnit * item.quantity}
+                    className="text-base font-extrabold text-ink"
+                    iconClassName="size-4 mb-0.5"
+                  />
                 </div>
               </li>
             );
@@ -220,7 +233,7 @@ export function OrderDetailView({
           <div className="flex items-center justify-between gap-2">
             <dt className="text-ink-secondary">جمع کل کالاها</dt>
             <dd className="font-semibold text-ink">
-              {formatPrice(order.subtotal)}
+              <Price amount={order.subtotal} iconClassName="size-4 mb-0.5" />
             </dd>
           </div>
 
@@ -231,7 +244,11 @@ export function OrderDetailView({
                 {order.couponCode ? ` (کد ${order.couponCode})` : ""}
               </dt>
               <dd className="font-semibold">
-                {formatPrice(order.discountAmount)}−
+                <Price
+                  amount={order.discountAmount}
+                  suffix="−"
+                  iconClassName="size-4 mb-0.5"
+                />
               </dd>
             </div>
           ) : null}
@@ -239,16 +256,18 @@ export function OrderDetailView({
           <div className="flex items-center justify-between gap-2">
             <dt className="text-ink-secondary">هزینه ارسال</dt>
             <dd className="font-semibold text-ink">
-              {order.shippingCost === 0
-                ? "رایگان"
-                : formatPrice(order.shippingCost)}
+              {order.shippingCost === 0 ? (
+                "رایگان"
+              ) : (
+                <Price amount={order.shippingCost} iconClassName="size-4 mb-0.5" />
+              )}
             </dd>
           </div>
 
           <div className="mt-2 flex items-baseline justify-between gap-2 border-t border-line pt-3">
             <dt className="text-base font-bold text-ink">مبلغ نهایی سفارش</dt>
             <dd className="text-xl font-extrabold text-ink">
-              {formatPrice(order.totalAmount)}
+              <Price amount={order.totalAmount} iconClassName="size-5 mb-1" />
             </dd>
           </div>
         </dl>

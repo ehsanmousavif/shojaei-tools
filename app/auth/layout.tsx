@@ -9,7 +9,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       <header className="bg-canvas border-b border-line">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-white">
               <Wrench className="h-4 w-4" aria-hidden="true" />
             </div>
             <span className="text-base font-extrabold text-ink">
@@ -28,7 +28,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       </header>
 
       <main className="flex flex-1 items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md rounded-xl bg-canvas p-6 sm:p-8">
+        <div className="w-full max-w-md rounded-2xl bg-canvas p-4">
           {children}
         </div>
       </main>

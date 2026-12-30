@@ -1,3 +1,4 @@
+import TomanIcon from "@/components/shared/TomanIcon";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/cn";
 import {
@@ -27,22 +28,37 @@ export function ProductPrice({
     size === "lg"
       ? "text-2xl sm:text-3xl font-extrabold"
       : size === "sm"
-      ? "text-sm font-bold"
-      : "text-base sm:text-lg font-extrabold";
+        ? "text-sm font-bold"
+        : "text-base sm:text-lg font-extrabold";
 
   return (
     <div className={cn("flex flex-col gap-1", className)}>
       {hasDiscount ? (
         <div className="flex items-center gap-2">
-          <span className="text-xs sm:text-sm text-ink-muted line-through">
-            {formatNumber(price)}
+          <span className="text-xs text-primary font-semibold">
+            {toPersianDigits(discountPercent)}٪ تخفیف
           </span>
-          <Badge tone="brand">{toPersianDigits(discountPercent)}٪ تخفیف</Badge>
         </div>
       ) : null}
-      <div className="flex items-baseline gap-1 text-ink">
-        <span className={mainPriceClass}>{formatNumber(finalPrice)}</span>
-        <span className="text-xs font-medium text-ink-muted">تومان</span>
+      <div className="flex flex-wrap items-center gap-1 text-ink">
+        <span className={cn("tabular-nums", mainPriceClass)}>
+          {formatNumber(finalPrice)}
+        </span>
+        {hasDiscount ? (
+          <span className="text-xs sm:text-sm text-ink-muted line-through tabular-nums">
+            {formatNumber(price)}
+          </span>
+        ) : null}
+        <TomanIcon
+          className={cn(
+            "text-ink-muted shrink-0",
+            size === "lg"
+              ? "size-5 sm:size-6 mb-1"
+              : size === "sm"
+                ? "size-3.5 mb-0.5"
+                : "size-4 mb-0.5",
+          )}
+        />
       </div>
     </div>
   );

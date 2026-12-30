@@ -134,7 +134,7 @@ export function VerifyOtpForm({ phone }: VerifyOtpFormProps) {
       {error ? (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-lg bg-danger-bg p-3.5 text-xs leading-5 text-danger"
+          className="flex items-start gap-2.5 rounded-xl bg-danger-bg p-4 text-xs leading-5 text-danger"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
@@ -142,7 +142,7 @@ export function VerifyOtpForm({ phone }: VerifyOtpFormProps) {
       ) : null}
 
       {resendMessage ? (
-        <div className="rounded-lg bg-success-bg p-3 text-xs font-medium text-success">
+        <div className="rounded-xl bg-success-bg p-4 text-xs font-medium text-success">
           {resendMessage}
         </div>
       ) : null}
@@ -168,7 +168,7 @@ export function VerifyOtpForm({ phone }: VerifyOtpFormProps) {
               onKeyDown={(e) => handleKeyDown(index, e.key)}
               aria-label={`رقم ${index + 1} کد تایید`}
               disabled={isLoading}
-              className="h-13 w-full rounded-lg border border-line bg-surface text-center text-xl font-bold text-ink transition-colors focus:border-brand focus:bg-canvas"
+              className="h-13 w-full rounded-xl border border-line bg-surface text-center text-xl font-bold text-ink transition-colors focus:border-brand focus:bg-canvas"
             />
           ))}
         </div>
@@ -208,7 +208,7 @@ export function VerifyOtpForm({ phone }: VerifyOtpFormProps) {
         </Button>
       </form>
 
-      <div className="rounded-lg bg-surface p-3.5 text-xs leading-5 text-ink-muted">
+      <div className="rounded-xl bg-surface p-4 text-xs leading-5 text-ink-muted">
         برای مشاهده حالت خطای کد نامعتبر، عدد{" "}
         <span dir="ltr" className="font-mono font-semibold text-ink">
           00000

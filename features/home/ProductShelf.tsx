@@ -26,8 +26,8 @@ export function ProductShelf({
   return (
     <section
       className={cn(
-        "py-12 sm:py-16",
-        surfaceVariant === "surface" ? "bg-surface/65" : "bg-canvas"
+        "py-12 sm:py-16 bg-canvas",
+        surfaceVariant === "surface" && "bg-canvas"
       )}
     >
       <Container>
@@ -38,17 +38,15 @@ export function ProductShelf({
           actionHref={actionHref}
         />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Mobile (2–3 visible) & Tablet (3 visible) Horizontal Snap Carousel -> Desktop 4-col Grid */}
+        <div className="scrollbar-none -mx-4 flex flex-nowrap items-stretch gap-2 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-smooth sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0">
           {products.map((product) => (
-            <ProductCard
+            <div
               key={product.id}
-              product={product}
-              className={
-                surfaceVariant === "surface"
-                  ? "bg-canvas hover:bg-canvas"
-                  : undefined
-              }
-            />
+              className="flex w-[44vw] min-w-[164px] max-w-[196px] shrink-0 snap-start sm:w-[31vw] sm:max-w-[235px] lg:w-auto lg:min-w-0 lg:max-w-none"
+            >
+              <ProductCard product={product} className="w-full" />
+            </div>
           ))}
         </div>
       </Container>

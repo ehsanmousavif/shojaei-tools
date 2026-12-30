@@ -20,7 +20,7 @@ export function CategoriesShowcase() {
     () =>
       CATEGORIES.map((category) => {
         const count = PRODUCTS.filter(
-          (product) => product.categorySlug === category.slug
+          (product) => product.categorySlug === category.slug,
         ).length;
 
         return {
@@ -30,7 +30,7 @@ export function CategoriesShowcase() {
           subtitle: `${toPersianDigits(count)} محصول تخصصی`,
         };
       }),
-    []
+    [],
   );
 
   const activeCategory = CATEGORIES[activeIndex] ?? CATEGORIES[0];
@@ -52,8 +52,8 @@ export function CategoriesShowcase() {
       className="bg-canvas py-14 sm:py-18 text-ink"
     >
       <Container>
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col gap-1.5">
+        <div className="mb-6 flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:flex-wrap sm:items-end sm:gap-4 sm:text-start">
+          <div className="flex flex-col items-center gap-1.5 sm:items-start">
             <span className="text-xs font-semibold text-brand">
               انتخاب تخصصی بر اساس کاربری
             </span>
@@ -79,15 +79,16 @@ export function CategoriesShowcase() {
       <div className="relative h-[440px] sm:h-[500px] lg:h-[540px] w-full bg-canvas">
         <CircularCarousel
           items={carouselItems}
-          cardWidth={188}
-          gap={180}
+          cardWidth={300}
+          gap={280}
+          tilt={-15}
           perspective={1420}
           speed={10}
           momentum={0.75}
           parallax={0.16}
           stretch={0.65}
           captions={true}
-          cornerRadius={40}
+          cornerRadius={16}
           innerShade={1}
           fadeColor="#ffffff"
           onChange={setActiveIndex}
@@ -105,7 +106,7 @@ export function CategoriesShowcase() {
                 <Link
                   key={sub.id}
                   href={`/categories/${activeCategory.slug}?subcategory=${sub.slug}`}
-                  className="rounded-full bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:bg-surface-strong hover:text-ink"
+                  className="rounded-xl bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:bg-surface-strong hover:text-ink"
                 >
                   {sub.name}
                 </Link>
@@ -114,9 +115,9 @@ export function CategoriesShowcase() {
 
             <Link
               href={`/categories/${activeCategory.slug}`}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand px-7 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-brand px-7 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
             >
-              <span>مشاهده {activeCategory.name}</span>
+              <span>مشاهده</span>
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </Link>
           </>
